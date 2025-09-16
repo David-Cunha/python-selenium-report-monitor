@@ -1,0 +1,120 @@
+{
+  "Name": "Monitor_Simples",
+  "CreationDate": "2025-09-13",
+  "Commands": [
+    {
+      "Command": "comment",
+      "Target": "Este robô assume que você JÁ ESTÁ na tela do relatório.",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "selectFrame",
+      "Target": "index=0",
+      "Value": "",
+      "Description": "Entra no iframe do relatório"
+    },
+    {
+      "Command": "storeText",
+      "Target": "xpath=/html/body",
+      "Value": "dadosAnteriores",
+      "Description": "Salva o texto inicial do relatório"
+    },
+    {
+      "Command": "echo",
+      "Target": "Monitoramento iniciado. Estado inicial salvo.",
+      "Value": "green",
+      "Description": ""
+    },
+    {
+      "Command": "playAudio",
+      "Target": "notification.mp3",
+      "Value": "",
+      "Description": "Toca um som para confirmar o início"
+    },
+    {
+      "Command": "while_v2",
+      "Target": "true",
+      "Value": "",
+      "Description": "Inicia um loop infinito"
+    },
+    {
+      "Command": "echo",
+      "Target": "Aguardando 5 minutos para a próxima verificação...",
+      "Value": "blue",
+      "Description": ""
+    },
+    {
+      "Command": "pause",
+      "Target": "300000",
+      "Value": "",
+      "Description": "Pausa de 5 minutos (300.000 ms)"
+    },
+    {
+      "Command": "click",
+      "Target": "id=lnk_atu",
+      "Value": "",
+      "Description": "Clica no link 'Atualizar'"
+    },
+    {
+      "Command": "pause",
+      "Target": "15000",
+      "Value": "",
+      "Description": "Pausa de 15s para os dados atualizarem"
+    },
+    {
+      "Command": "storeText",
+      "Target": "xpath=/html/body",
+      "Value": "dadosAtuais",
+      "Description": "Salva o novo texto do relatório"
+    },
+    {
+      "Command": "if_v2",
+      "Target": "${dadosAnteriores} != ${dadosAtuais}",
+      "Value": "",
+      "Description": "Compara se o texto mudou"
+    },
+    {
+      "Command": "echo",
+      "Target": "!!! ALERTA: HOUVE UMA ALTERAÇÃO NOS DADOS !!!",
+      "Value": "red",
+      "Description": ""
+    },
+    {
+      "Command": "playAudio",
+      "Target": "notification.mp3",
+      "Value": "",
+      "Description": "Toca um som de notificação de alerta"
+    },
+    {
+      "Command": "store",
+      "Target": "${dadosAtuais}",
+      "Value": "dadosAnteriores",
+      "Description": "Atualiza a referência para a próxima comparação"
+    },
+    {
+      "Command": "else",
+      "Target": "",
+      "Value": "",
+      "Description": ""
+    },
+    {
+      "Command": "echo",
+      "Target": "Nenhuma alteração detectada.",
+      "Value": "green",
+      "Description": ""
+    },
+    {
+      "Command": "end",
+      "Target": "",
+      "Value": "",
+      "Description": "Fim do 'if'"
+    },
+    {
+      "Command": "end",
+      "Target": "",
+      "Value": "",
+      "Description": "Fim do 'while'"
+    }
+  ]
+}

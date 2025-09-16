@@ -1,0 +1,19 @@
+# Arquivo de configuração com informações sensíveis
+config.ini
+
+# Arquivos de log gerados pela aplicação
+*.log
+
+# Imagens e screenshots de debug
+*.png
+
+# Diretórios e arquivos de cache do Python
+__pycache__/
+*.pyc
+
+# Diretório de configurações do PyCharm (específico do seu computador)
+.idea/
+
+# Diretório do ambiente virtual (se você estiver usando um)
+.venv/
+venv/
